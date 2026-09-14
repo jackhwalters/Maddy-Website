@@ -12,7 +12,7 @@ import About from './About';
 import Watch from './Watch';
 import '../css/App.css';
 
-ReactGA.initialize(process.env.REACT_APP_GOOGLE_ANALYTICS_TRACKING_ID);
+ReactGA.initialize(import.meta.env.REACT_APP_GOOGLE_ANALYTICS_TRACKING_ID);
 
 function App() {
 

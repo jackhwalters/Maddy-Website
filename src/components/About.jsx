@@ -32,7 +32,7 @@ const About = () => {
                         when she was just 17. Maddy is currently working between mediums such as shorts,
                         to music videos, building her experience exponentially. Maddy currently runs a 
                         production company, <a data-testid="mad-dog-link" href="https://maddogpictures.co.uk/"
-                        target="_blank">
+                        target="_blank" rel="noreferrer">
                             Mad Dog Pictures</a> alongside another director in London, UK.
                     </p>
                 </Row>

@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom';
 import React from 'react';
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
 import Gallery from '../components/Gallery';
 
 describe('Gallery component', () => {
@@ -23,7 +23,10 @@ describe('Gallery component', () => {
             fireEvent.mouseOver(containerDiv);
         });
 
-        const imageDiv = screen.getByTestId(image);
-        expect(imageDiv).toHaveAttribute('src', imageKitRoot.concat(expected));
+        // IKImage resolves its src asynchronously, so wait for it rather than
+        // reading the attribute on the first render.
+        await waitFor(() => {
+            expect(screen.getByTestId(image)).toHaveAttribute('src', imageKitRoot.concat(expected));
+        });
     });
 });

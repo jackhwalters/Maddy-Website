@@ -9,15 +9,23 @@ import GalleryItem from './GalleryItem';
 const Gallery = () => {
     document.title = "Maddy Walters | Portfolio"
 
-    const hoverStateArray = [];
+    // One hover state per gallery item. Listed explicitly rather than built in a
+    // loop so the hook call order is statically fixed (react-hooks/rules-of-hooks).
+    const hoverStateArray = [
+        useState(false),
+        useState(false),
+        useState(false),
+        useState(false),
+        useState(false),
+        useState(false),
+        useState(false),
+    ];
 
     const handleMouseEnter = (movieNum) => { 
         hoverStateArray[movieNum - 1][1](true); 
     }
 
     const handleMouseExit = (movieNum) => { hoverStateArray[movieNum - 1][1](false); }
-
-    for (let i = 0; i < 7; i++) { hoverStateArray.push(useState(false)); }
 
     useEffect(() => {
         const isTouchDevice = 'ontouchstart' in window || navigator.msMaxTouchPoints;

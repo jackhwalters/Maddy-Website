@@ -4,8 +4,8 @@ import { render, screen } from '@testing-library/react';
 import { useLocation } from 'react-router-dom';
 import Header from '../components/Header';
 
-jest.mock('react-router-dom', () => ({
-    useLocation: jest.fn()
+vi.mock('react-router-dom', () => ({
+    useLocation: vi.fn()
 }));
 
 describe('Header component', () => {

@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:16.14.2-alpine as build
+FROM node:22-alpine AS build
 
 WORKDIR /home/node/app
 
@@ -11,7 +11,7 @@ COPY . .
 
 RUN npm run build
 
-FROM nginx:1.16.0-alpine
+FROM nginx:1.29-alpine
 
 COPY --from=build /home/node/app/build /usr/share/nginx/html
 
